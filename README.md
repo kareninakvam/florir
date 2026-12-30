@@ -2,37 +2,37 @@
 
 # Florir 🎀
 
-**Uma agenda pessoal para escolher as três prioridades do dia, acompanhar hábitos e guardar ideias.**
+**A personal planner for choosing your top three tasks, tracking habits, and saving ideas.**
 
-[Primeiros passos](#primeiros-passos) · [Guia de uso](#guia-de-uso) · [Dados e backup](#dados-e-backup) · [Desenvolvimento](#desenvolvimento)
+[Getting started](#getting-started) · [Using Florir](#using-florir) · [Data and backups](#data-and-backups) · [Development](#development)
 
-<img src="./preview.png" alt="Tela Hoje do Florir com calendário, retrato, hábitos, registro de água, prioridades e notas" width="960">
+<img src="./preview.png" alt="Florir’s Today view with a calendar, portrait, habit tracker, water log, priorities, and notes" width="960">
 
 </div>
 
-## Primeiros passos
+## Getting started
 
-Para conhecer o Florir, baixe o arquivo [Florir.html](./Florir.html) e abra-o no navegador. Ele funciona offline e já inclui exemplos. No rodapé, escolha **Remover exemplos** para manter só os registros que você criou.
+To try Florir, download [Florir.html](./Florir.html) and open it in your browser. It works offline and comes with sample entries. Select **Remover exemplos** (Remove examples) in the footer to keep only the entries you created.
 
-Para usar o planner no dia a dia, recomendo a versão com **SQLite**. Ela guarda os dados em um arquivo que você pode copiar para fazer backup.
+For everyday use, we recommend the **SQLite version**. It stores your planner in a single file that you can copy to make a backup.
 
-| Versão | Onde os dados ficam | O que instalar |
+| Version | Where your data lives | Requirements |
 | --- | --- | --- |
-| HTML independente | No navegador, associado ao arquivo local | Nada |
-| Aplicação local | Em `backend/storage/planner.sqlite` | PHP 8.2 ou superior, PDO SQLite, mbstring e Composer 2 |
+| Standalone HTML | In your browser’s local storage for that file | A web browser |
+| Local app | In `backend/storage/planner.sqlite` | PHP 8.2 or later, PDO SQLite, mbstring, and Composer 2 |
 
 > [!IMPORTANT]
-> As versões não sincronizam. Se você usa o HTML, trocar de navegador, mover o arquivo ou limpar os dados do navegador pode deixar seus registros inacessíveis.
+> The two versions store data separately and do not sync. If you use the HTML version, switching browsers, moving the file, or clearing browser data may make your entries inaccessible.
 
-### Iniciar com SQLite
+### Run Florir with SQLite
 
-O frontend já vem compilado. No Linux ou macOS, abra o terminal na raiz do projeto e execute
+The repository includes a prebuilt frontend. On Linux or macOS, open a terminal in the project root and run the startup script.
 
 ```bash
 bash iniciar.sh
 ```
 
-Para iniciar manualmente em qualquer sistema, use
+To start the server manually on any platform, run these commands from the project root.
 
 ```bash
 cd backend
@@ -40,45 +40,47 @@ composer install --no-dev
 php -S 127.0.0.1:8765 -t public
 ```
 
-Acesse [o Florir no navegador](http://127.0.0.1:8765/). Mantenha o terminal aberto enquanto usa a agenda. Para encerrar, pressione **Ctrl+C**.
+[Open Florir in your browser](http://127.0.0.1:8765/). Keep the terminal open while you use the planner. Press **Ctrl+C** to stop the server.
 
-## Guia de uso
+## Using Florir
 
-| Tela | O que fazer |
+The interface is in Brazilian Portuguese. The labels below match what you’ll see on screen.
+
+| View | What you can do |
 | --- | --- |
-| **Hoje** | Escolha até três tarefas com a estrela. As demais continuam em **Outras tarefas**. Use **+** e **−** ao lado do copo para registrar a água daquele dia. |
-| **Calendário** | Escolha uma data para abrir o dia correspondente. Use **Hoje** para voltar à data atual. |
-| **Tarefas** | Defina um horário se precisar e filtre por pendentes, prioridades ou concluídas. |
-| **Hábitos** | Acompanhe a semana e marque cada dia separadamente. Excluir um hábito também apaga seu histórico. |
-| **Notas** | Escreva uma anotação com data e use a busca para encontrá-la depois. |
+| **Hoje** (Today) | Star up to three tasks for the day. The rest stay under **Outras tarefas** (Other tasks). Use **+** and **−** beside the glass to log your water intake. |
+| **Calendário** (Calendar) | Pick a date to open that day’s planner. Select **Hoje** to return to today. |
+| **Tarefas** (Tasks) | Set an optional time and filter by pending, starred, or completed tasks. |
+| **Hábitos** (Habits) | Review the week and check off each day separately. Deleting a habit also removes its history. |
+| **Notas** (Notes) | Write a dated note and use search to find it later. |
 
-Clique no texto de uma tarefa, de um hábito ou de uma nota para editar ou excluir. Os formulários gravam as alterações ao clicar em **Salvar**. Os controles de conclusão, prioridade e água salvam a cada clique.
+Click the text of a task, habit, or note to edit or delete it. Select **Salvar** (Save) to save form changes. Checkmarks, stars, and water counts save automatically with each click.
 
-## Dados e backup
+## Data and backups
 
-- **Backup completo do SQLite** — pare o servidor e copie `backend/storage/planner.sqlite` para um local seguro. Para restaurar, coloque a cópia no mesmo caminho com o servidor parado.
-- **Exportação** — a opção **Exportar dados** gera um JSON para consulta. O Florir ainda não importa esse arquivo.
-- **Git** — o banco, os logs e o `.env` ficam fora do repositório. O código inclui a ilustração do planner e a captura de tela com dados de exemplo.
+- **Full SQLite backup** — Stop the server and copy `backend/storage/planner.sqlite` to a safe location. To restore a backup, stop the server and put the copy back at the same path.
+- **JSON export** — Select **Exportar dados** (Export data) to download a JSON file for reference. Florir does not yet support importing this file.
+- **Git** — The database, logs, and `.env` file stay out of version control. The repository includes the planner illustration and a screenshot with sample data.
 
 > [!CAUTION]
-> O Florir foi criado para uso local individual e não tem login. Mantenha o servidor em `127.0.0.1`. Antes de expor a aplicação à internet, revise a autenticação e as dependências. O Composer sinaliza o Lumen 11 como abandonado.
+> Florir is a single-user local app with no sign-in. Keep the server bound to `127.0.0.1`. Before making the app accessible over the internet, add authentication and review the dependencies. Composer lists Lumen 11 as abandoned.
 
-## Desenvolvimento
+## Development
 
-O frontend usa **React 19, Vite e Tailwind CSS**. A API usa **PHP, Lumen 11 e SQLite**.
+The frontend uses **React 19, Vite, and Tailwind CSS**. The API uses **PHP, Lumen 11, and SQLite**.
 
-| Arquivo | Responsabilidade |
+| File | What it handles |
 | --- | --- |
-| [main.jsx](frontend/src/main.jsx) | Navegação, tarefas, calendário e formulários |
-| [Today.jsx](frontend/src/Today.jsx) | Hábitos do dia e controle de água |
-| [style.css](frontend/src/style.css) | Tipografia, cores e adaptações para celular |
-| [model.js](frontend/src/model.js) | Datas locais, exemplos e persistência |
-| [index.php](backend/public/index.php) | Rotas da API e gravação no SQLite |
-| [validate.php](backend/bootstrap/validate.php) | Validação dos registros |
+| [main.jsx](frontend/src/main.jsx) | Navigation, tasks, calendar, and forms |
+| [Today.jsx](frontend/src/Today.jsx) | Daily habits and water tracking |
+| [style.css](frontend/src/style.css) | Typography, colors, and responsive layouts |
+| [model.js](frontend/src/model.js) | Local dates, sample entries, and data storage |
+| [index.php](backend/public/index.php) | API routes and SQLite access |
+| [validate.php](backend/bootstrap/validate.php) | Record validation |
 
-### Editar a interface
+### Edit the frontend
 
-Com a API em execução, abra outro terminal na raiz do projeto. Use Node.js 22.12 ou superior.
+With the API running, open a second terminal in the project root. Use Node.js 22.12 or later.
 
 ```bash
 cd frontend
@@ -86,21 +88,21 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço exibido pelo Vite. Ao terminar as alterações, execute em `frontend/`
+Open the URL that Vite prints in the terminal. When you’re done editing, run the tests and build the app from `frontend/`.
 
 ```bash
 npm test
 npm run build
 ```
 
-O build atualiza `backend/public/build/` e `Florir.html`. Inclua os dois no commit para manter as versões alinhadas.
+The build updates both `backend/public/build/` and `Florir.html`. Commit both outputs to keep the two versions in sync.
 
-### Verificar a API
+### Test the API
 
-Na raiz do projeto, execute `php tests/validacao.php`. O teste usa dados fictícios e não abre o banco pessoal.
+Run `php tests/validacao.php` from the project root. The test uses sample data and never opens your personal database.
 
-A API lê e grava o planner como um documento JSON versionado. `GET /api/planner` retorna os dados e a versão atual. `PUT /api/planner` valida a nova versão e recusa dados inválidos com HTTP 422. Se outra aba já salvou alterações, a API retorna HTTP 409 para evitar sobrescrita. Recarregue a página antes de editar novamente.
+The API stores the planner as a versioned JSON document. `GET /api/planner` returns the data and its current version. `PUT /api/planner` validates updates and returns HTTP 422 for invalid data. If another tab has already saved a change, the API returns HTTP 409 to prevent an overwrite. Reload the page before editing again.
 
 ---
 
-Inspirado na organização do [Plannie](https://github.com/anadecastrob/plannie). As licenças das fontes e bibliotecas distribuídas estão em [licencas/](licencas/).
+Florir’s layout takes inspiration from [Plannie](https://github.com/anadecastrob/plannie). See [licencas/](licencas/) for the licenses of the bundled fonts and libraries.
