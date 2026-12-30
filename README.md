@@ -1,30 +1,106 @@
-# Florir
+<div align="center">
 
-Planner pessoal em português. A tela Hoje reúne hábitos, água, prioridades e notas. Selecione uma data pelas setas ou pelo calendário. A aba Hábitos permite revisar a semana. Os controles de água registram copos por data. O desenho do copo enche em oito etapas, e o contador continua após oito. Clique no texto de um item para editar ou excluir. A estrela marca prioridades. Os hábitos se repetem diariamente. Excluir um hábito apaga também suas marcações.
+# Florir 🎀
 
-## Para experimentar
-Abra Florir.html diretamente no navegador. Não requer instalação. Remover exemplos, no rodapé, descarta os registros de demonstração. Os registros novos continuam salvos. Manter exemplos transforma os exemplos em dados normais.
+**Uma agenda pessoal para escolher as três prioridades do dia, acompanhar hábitos e guardar ideias.**
 
-O arquivo usa o armazenamento local do navegador. Trocar de navegador, mover o arquivo ou limpar os dados pode fazer seus registros desaparecerem. Para uso diário, prefira a versão SQLite. As duas versões não sincronizam. Exportar dados gera um JSON para consulta, sem importação automática.
+[Primeiros passos](#primeiros-passos) · [Guia de uso](#guia-de-uso) · [Dados e backup](#dados-e-backup) · [Desenvolvimento](#desenvolvimento)
 
-## Para rodar a aplicação PHP
-Use PHP 8.2 ou superior com PDO SQLite, mbstring e as extensões solicitadas pelo Composer. Instale o Composer 2. O frontend já está compilado. No Linux ou macOS, execute na raiz do projeto
+<img src="./preview.png" alt="Tela Hoje do Florir com calendário, retrato, hábitos, registro de água, prioridades e notas" width="960">
 
-    bash iniciar.sh
+</div>
 
-Ou em qualquer sistema, execute
+## Primeiros passos
 
-    cd backend
-    composer install --no-dev
-    php -S 127.0.0.1:8765 -t public
+Para conhecer o Florir, baixe o arquivo [Florir.html](./Florir.html) e abra-o no navegador. Ele funciona offline e já inclui exemplos. No rodapé, escolha **Remover exemplos** para manter só os registros que você criou.
 
-Abra http://127.0.0.1:8765 e mantenha o terminal aberto. Ctrl+C encerra o servidor. Para backup, pare o servidor e copie backend/storage/planner.sqlite. Para restaurar, recoloque a cópia nesse caminho com o servidor parado.
+Para usar o planner no dia a dia, recomendo a versão com **SQLite**. Ela guarda os dados em um arquivo que você pode copiar para fazer backup.
 
-Uso local individual, sem login. Não exponha o servidor de desenvolvimento à internet. O Lumen 11 foi mantido por escolha do projeto. O Composer sinaliza o framework como abandonado.
+| Versão | Onde os dados ficam | O que instalar |
+| --- | --- | --- |
+| HTML independente | No navegador, associado ao arquivo local | Nada |
+| Aplicação local | Em `backend/storage/planner.sqlite` | PHP 8.2 ou superior, PDO SQLite, mbstring e Composer 2 |
 
-## Para revisar ou modificar
-- frontend/src/main.jsx contém as telas e formulários. Today.jsx contém o acompanhamento diário. retrato.png é a imagem fornecida para o planner pessoal. style.css usa Tailwind e CSS. model.js implementa datas, exemplos e persistência.
-- backend/public/index.php registra as rotas Lumen GET e PUT /api/planner. Para simplificar, o SQLite armazena um documento JSON com versão. Uma gravação com versão antiga retorna 409. Recarregue a aba antes de tentar de novo. A API valida os dados em backend/bootstrap/validate.php.
-- Em frontend, use Node 22.12+ e execute npm ci, npm test e npm run build. O build atualiza backend/public/build e Florir.html. Para trabalhar com recarga automática, inicie primeiro a API e depois npm run dev.
-- Na raiz, execute php tests/validacao.php para verificar as regras do backend sem acessar seu banco.
-- Mudanças no conteúdo de um formulário só são gravadas ao salvar. Marcações de hábito, conclusão de tarefas e estrelas são gravadas ao clicar.
+> [!IMPORTANT]
+> As versões não sincronizam. Se você usa o HTML, trocar de navegador, mover o arquivo ou limpar os dados do navegador pode deixar seus registros inacessíveis.
+
+### Iniciar com SQLite
+
+O frontend já vem compilado. No Linux ou macOS, abra o terminal na raiz do projeto e execute
+
+```bash
+bash iniciar.sh
+```
+
+Para iniciar manualmente em qualquer sistema, use
+
+```bash
+cd backend
+composer install --no-dev
+php -S 127.0.0.1:8765 -t public
+```
+
+Acesse [o Florir no navegador](http://127.0.0.1:8765/). Mantenha o terminal aberto enquanto usa a agenda. Para encerrar, pressione **Ctrl+C**.
+
+## Guia de uso
+
+| Tela | O que fazer |
+| --- | --- |
+| **Hoje** | Escolha até três tarefas com a estrela. As demais continuam em **Outras tarefas**. Use **+** e **−** ao lado do copo para registrar a água daquele dia. |
+| **Calendário** | Escolha uma data para abrir o dia correspondente. Use **Hoje** para voltar à data atual. |
+| **Tarefas** | Defina um horário se precisar e filtre por pendentes, prioridades ou concluídas. |
+| **Hábitos** | Acompanhe a semana e marque cada dia separadamente. Excluir um hábito também apaga seu histórico. |
+| **Notas** | Escreva uma anotação com data e use a busca para encontrá-la depois. |
+
+Clique no texto de uma tarefa, de um hábito ou de uma nota para editar ou excluir. Os formulários gravam as alterações ao clicar em **Salvar**. Os controles de conclusão, prioridade e água salvam a cada clique.
+
+## Dados e backup
+
+- **Backup completo do SQLite** — pare o servidor e copie `backend/storage/planner.sqlite` para um local seguro. Para restaurar, coloque a cópia no mesmo caminho com o servidor parado.
+- **Exportação** — a opção **Exportar dados** gera um JSON para consulta. O Florir ainda não importa esse arquivo.
+- **Git** — o banco, os logs e o `.env` ficam fora do repositório. O código inclui a ilustração do planner e a captura de tela com dados de exemplo.
+
+> [!CAUTION]
+> O Florir foi criado para uso local individual e não tem login. Mantenha o servidor em `127.0.0.1`. Antes de expor a aplicação à internet, revise a autenticação e as dependências. O Composer sinaliza o Lumen 11 como abandonado.
+
+## Desenvolvimento
+
+O frontend usa **React 19, Vite e Tailwind CSS**. A API usa **PHP, Lumen 11 e SQLite**.
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| [main.jsx](frontend/src/main.jsx) | Navegação, tarefas, calendário e formulários |
+| [Today.jsx](frontend/src/Today.jsx) | Hábitos do dia e controle de água |
+| [style.css](frontend/src/style.css) | Tipografia, cores e adaptações para celular |
+| [model.js](frontend/src/model.js) | Datas locais, exemplos e persistência |
+| [index.php](backend/public/index.php) | Rotas da API e gravação no SQLite |
+| [validate.php](backend/bootstrap/validate.php) | Validação dos registros |
+
+### Editar a interface
+
+Com a API em execução, abra outro terminal na raiz do projeto. Use Node.js 22.12 ou superior.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Abra o endereço exibido pelo Vite. Ao terminar as alterações, execute em `frontend/`
+
+```bash
+npm test
+npm run build
+```
+
+O build atualiza `backend/public/build/` e `Florir.html`. Inclua os dois no commit para manter as versões alinhadas.
+
+### Verificar a API
+
+Na raiz do projeto, execute `php tests/validacao.php`. O teste usa dados fictícios e não abre o banco pessoal.
+
+A API lê e grava o planner como um documento JSON versionado. `GET /api/planner` retorna os dados e a versão atual. `PUT /api/planner` valida a nova versão e recusa dados inválidos com HTTP 422. Se outra aba já salvou alterações, a API retorna HTTP 409 para evitar sobrescrita. Recarregue a página antes de editar novamente.
+
+---
+
+Inspirado na organização do [Plannie](https://github.com/anadecastrob/plannie). As licenças das fontes e bibliotecas distribuídas estão em [licencas/](licencas/).
