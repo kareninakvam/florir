@@ -1,0 +1,5 @@
+{
+ "name": "florir/planner",
+ "require": {"php": "^8.2", "ext-pdo_sqlite":"*", "ext-mbstring":"*", "laravel/lumen-framework":"^11.2"},
+ "config": {"platform":{"php":"8.2.30"},"sort-packages":true}
+}

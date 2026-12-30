@@ -1,0 +1,13 @@
+frontend/node_modules/
+backend/vendor/
+backend/storage/*
+!backend/storage/.gitkeep
+.env
+*.log
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.pem
+*.key
+.DS_Store
